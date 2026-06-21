@@ -22,7 +22,6 @@ import {
   type Contact,
   type Conversation,
   type Message,
-  type Message,
   type Notification,
   type Track,
   type Transaction,
