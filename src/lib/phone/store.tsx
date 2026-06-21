@@ -22,11 +22,14 @@ import {
   type Contact,
   type Conversation,
   type Message,
+  type Message,
   type Notification,
   type Track,
   type Transaction,
   type Vehicle,
 } from "@/data/phone/mockData";
+
+export type { Message };
 import { PhoneNUI } from "./nui";
 
 export type FrameStyle = "titan" | "android" | "minimal" | "retro";
