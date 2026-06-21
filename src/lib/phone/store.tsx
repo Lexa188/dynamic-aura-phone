@@ -330,11 +330,12 @@ const PhoneCtx = createContext<Ctx | null>(null);
 
 export function PhoneProvider({ children }: { children: ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState);
-  const [now, setNow] = useState<number>(() => Date.now());
+  const [now, setNow] = useState<number>(0);
   const musicTimer = useRef<number | null>(null);
 
-  // 1s clock
+  // 1s clock — start client-side only to avoid SSR hydration mismatch
   useEffect(() => {
+    setNow(Date.now());
     const id = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(id);
   }, []);
